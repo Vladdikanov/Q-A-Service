@@ -17,6 +17,7 @@ services:
       retries: 10
   app:
     build: .
+    container_name: app_qa
     depends_on:
       db:
         condition: service_healthy

@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from typing import List
 from datetime import datetime
 
 class QuestionBase(BaseModel):
@@ -31,4 +32,7 @@ class Answer(AnswerBase):
 
     class Config:
         from_attributes = True
+
+class QuestionWithAnswers(Question):
+    answers: List['Answer'] = []
 
